@@ -1,6 +1,6 @@
 {
   "name": "bifrost-app",
   "description": "Build a new app for Bifrost, BI's app platform, or make an existing one ready for it.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "BI Norwegian Business School" }
 }

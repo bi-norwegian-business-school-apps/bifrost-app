@@ -13,9 +13,9 @@ Fetch the app contract, every time, before you plan or write anything:
 
 https://fde-bifrost-portal-prod-001-hvasddf8fxfxaghz.a01.azurefd.net/app-contract.md
 
-It says what an app must do and what Bifrost refuses, and it changes. Read the whole page, not a summary of it: some fetch tools shorten pages, so use `curl` if you have a shell. If this skill or your own knowledge disagrees with it, the contract is right.
+It says what an app must do and what Bifrost refuses, and it changes. Read the whole page, not a summary of it: some fetch tools shorten pages, so use `curl` first if you have a shell. If this skill or your own knowledge disagrees with it, the contract is right.
 
-If you can't fetch it, ask the user to open the address in a browser and paste the page or attach it as a file. Don't continue without it, and don't work from memory.
+On claude.ai the shell often has no internet access. Then use your tool for reading web pages, if you have one, and ask it for the full text. If it only opens addresses the user has written, ask the user to reply with the address above, and try again. If that fails too, ask them to open it in a browser and paste the page or attach it as a file. Don't continue without it, and don't work from memory.
 
 ## 2. New app or existing one
 
@@ -28,6 +28,7 @@ Anyone with a BI account can open any app, students and guests included, and Bif
 
 - **Administrators:** a configuration value with email addresses separated by commas, such as `ADMIN_EMAILS`, never in the code. An empty or missing value means no administrators. If the app already keeps roles in its own data, keep them, tied to the user the gateway sends: the value then names only the first administrators.
 - **Allowed people,** when the app is only for some: the same kind of value, such as `ALLOWED_EMAILS`. An empty or missing value lets in only the administrators. If the list is too long for a configuration value, keep it in the database, on a page only administrators can open.
+- Don't ask for the email addresses: the owner types them in the portal, not in this chat. Ask only whether the app is for some people and whether it needs administrators, and say in the summary which values to fill in.
 - Don't show the email address in place of a missing name.
 
 ## New app
@@ -50,7 +51,7 @@ Anyone with a BI account can open any app, students and guests included, and Bif
 3. Show the lists before you change anything. If something on the last list means the app can't run on Bifrost, say so first.
 4. With the lists, ask what you need to know before you start:
    - A yes to removing a login or a feature, changing how data is stored or replacing a framework. Updating or swapping a library needs no question.
-   - Anyone with a BI account can open the app on Bifrost, students and guests included. Should it be only for some people, and who are the administrators?
+   - Anyone with a BI account can open the app on Bifrost, students and guests included. Should it be only for some people, and does it need administrators?
    - May everyone who can open it see its users' names and email addresses? Apply the answer to pages and API routes alike.
 
    Without an answer about access, keep out those the old login kept out, and say so in the summary.
