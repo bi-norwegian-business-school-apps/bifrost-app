@@ -1,0 +1,12 @@
+{
+  "name": "bifrost",
+  "description": "Tools for building apps for Bifrost, BI's app platform.",
+  "owner": { "name": "BI Norwegian Business School" },
+  "plugins": [
+    {
+      "name": "bifrost-app",
+      "source": "./",
+      "description": "Build a new app for Bifrost, or make an existing one ready for it."
+    }
+  ]
+}
