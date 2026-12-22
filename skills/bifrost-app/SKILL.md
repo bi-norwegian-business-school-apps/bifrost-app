@@ -24,7 +24,7 @@ If you can't fetch it, ask the user to open the address in a browser and paste t
 
 ## Administrators and allowed people
 
-Everyone at BI can open any app, so the app itself decides who may do what, on the server.
+Anyone with a BI account can open any app, students and guests included, and Bifrost can't restrict it. So the app itself decides who may do what, on the server. The names below are only suggestions: a list does nothing unless the app's code checks it. Tell the user not to rely on it for confidential data.
 
 - **Administrators:** a configuration value with email addresses separated by commas, such as `ADMIN_EMAILS`, never in the code. An empty or missing value means no administrators. If the app already keeps roles in its own data, keep them, tied to the user the gateway sends: the value then names only the first administrators.
 - **Allowed people,** when the app is only for some: the same kind of value, such as `ALLOWED_EMAILS`. An empty or missing value lets in only the administrators. If the list is too long for a configuration value, keep it in the database, on a page only administrators can open.
@@ -32,7 +32,7 @@ Everyone at BI can open any app, so the app itself decides who may do what, on t
 
 ## New app
 
-1. Find out what the app should do, who uses it and what it must remember. Say that everyone at BI can open any app, and if it's for a team, ask whether others should be kept out. Ask at most three questions, and only those whose answers change what you build. If you don't get an answer, choose the simplest option, but keep others out of a team's app, and say so in the summary.
+1. Find out what the app should do, who uses it and what it must remember. Say that anyone with a BI account can open any app, students and guests included, and if it's for a team, ask whether others should be kept out. Ask at most three questions, and only those whose answers change what you build. If you don't get an answer, choose the simplest option, but keep others out of a team's app, and say so in the summary.
 2. Pick the simplest kind of app in the contract that does the job:
    - Nothing to save or share between people, and no secrets: a static site or a Vite site.
    - Shared data, a secret such as an API key, knowing who the user is, or keeping some people out: an app with a server. Use what the user knows, else Node with Express or Python with FastAPI.
@@ -50,7 +50,7 @@ Everyone at BI can open any app, so the app itself decides who may do what, on t
 3. Show the lists before you change anything. If something on the last list means the app can't run on Bifrost, say so first.
 4. With the lists, ask what you need to know before you start:
    - A yes to removing a login or a feature, changing how data is stored or replacing a framework. Updating or swapping a library needs no question.
-   - Everyone at BI can open the app on Bifrost. Should it be only for some people, and who are the administrators?
+   - Anyone with a BI account can open the app on Bifrost, students and guests included. Should it be only for some people, and who are the administrators?
    - May everyone who can open it see the personal data in it, such as email addresses? Apply the answer to pages and API routes alike.
 
    Without an answer about access, keep out those the old login kept out, and say so in the summary.
@@ -81,6 +81,6 @@ End with a short summary:
 - What you built or changed.
 - What you ran and what you couldn't check. Don't say it works on Bifrost: only a deploy shows that.
 - What is left for the user to fix, if anything, and what you assumed.
-- Who can open the app: everyone at BI, or those on the list.
+- Who can open the app: anyone with a BI account, students and guests included, or those on the list.
 - How to submit it: sign in to the portal, at the contract's address without `app-contract.md`, and choose a new app. Hand over the zip you tested last. If they submit a repository, the changes must be on its default branch on GitHub first.
 - What to fill in there: each configuration value and secret by name, with what it is for, and whether to turn on the database. The user types secrets into the portal, never into this chat.
