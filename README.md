@@ -11,7 +11,7 @@ A Claude skill that builds a new app for Bifrost, BI's app platform, or checks a
 /plugin install bifrost-app@bifrost
 ```
 
-**claude.ai:** download `bifrost-app.zip` from the [latest release](https://github.com/bi-norwegian-business-school-apps/bifrost-app/releases/latest) and upload it as a skill in the settings.
+**claude.ai:** download [bifrost-app.zip](https://github.com/bi-norwegian-business-school-apps/bifrost-app/releases/latest/download/bifrost-app.zip). Choose Plugins in the sidebar, then Add and Upload plugin. If you have Customize in the sidebar instead, choose it, then Skills, +, Create skill and Upload a skill. Code execution must be on, which an administrator at BI may have to do.
 
 ## Use
 
@@ -21,9 +21,4 @@ If Claude can't open the contract itself, it asks you to paste it.
 
 ## Release
 
-Raise `version` in `.claude-plugin/plugin.json`, merge, then:
-
-```
-git archive --format=zip -o bifrost-app.zip HEAD:skills bifrost-app
-gh release create v<version> bifrost-app.zip
-```
+Raise `version` in `.claude-plugin/plugin.json` and merge. The `Release` workflow then builds the zip for claude.ai and publishes the release. A merge that doesn't raise the version publishes nothing.
